@@ -27,10 +27,17 @@ boton.addEventListener("click", () => {
 
     eliminar.addEventListener("click", () => {
         elemento.remove();
+        actualizarContador();
     });
 
     elemento.append(nombre, eliminar);
     lista.appendChild(elemento);
+    actualizarContador();
 
     input.value = "";
 });
+
+function actualizarContador() {
+    document.getElementById("contador").textContent =
+        "Tareas: " + lista.children.length;
+}
